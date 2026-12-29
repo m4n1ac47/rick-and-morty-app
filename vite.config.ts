@@ -12,7 +12,8 @@ export default defineConfig({
       '@components': path.resolve(__dirname, './src/components'),
       '@utils': path.resolve(__dirname, './src/utils'),
       '@widgets': path.resolve(__dirname, './src/widgets'),
-      '@entities': path.resolve(__dirname, './src/entities')
+      '@entities': path.resolve(__dirname, './src/entities'),
+      '@shared': path.resolve(__dirname, './src/shared')
     }
   }
 })

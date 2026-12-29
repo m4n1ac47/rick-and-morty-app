@@ -1,26 +1,18 @@
 import React from 'react'
 
 import type { ISelectOption, TIndicatorStatus } from '@components'
+import type { ICharacter } from '@entities'
 import { Link } from 'react-router'
 
-import { CheckMark, Close, Edit, rickImage } from '@assets'
+import { CheckMark, Close, Edit } from '@assets'
 import { Input, Select, StatusIndicator } from '@components'
 import { classNames } from '@utils'
 
 import './CharacterCard.scss'
 
-export interface ICharacterCard {
-  id: string | number
-  name: string
-  gender: string
-  species: string
-  location: string
-  status: TIndicatorStatus
-}
-
 export interface ICharacterCardProps {
-  item: ICharacterCard
-  onChange?: (item: ICharacterCard) => void
+  item: ICharacter
+  onChange?: (item: ICharacter) => void
 }
 
 const characterStatusOptions: Array<ISelectOption<TIndicatorStatus>> = [
@@ -38,13 +30,13 @@ export const CharacterCard = ({
 
   const currentCharacterStatusOption =
     characterStatusOptions.find(
-      (character) => character.value === item?.status
+      (character) => character.value === item?.status?.toLowerCase()
     ) || characterStatusOptions[2]
 
   const handleChangeName = (name: string) =>
     setItem((prevItem) => ({ ...prevItem, name }))
   const handleChangeLocation = (location: string) =>
-    setItem((prevItem) => ({ ...prevItem, location }))
+    setItem((prevItem) => ({ ...prevItem, location: { name: location } }))
   const handleChangeStatus = (status: TIndicatorStatus) =>
     setItem((prevItem) => ({ ...prevItem, status }))
 
@@ -58,6 +50,8 @@ export const CharacterCard = ({
     setIsEdit(false)
   }
 
+  const status = item.status?.toLowerCase() as TIndicatorStatus
+
   return (
     <div
       className={classNames(
@@ -67,7 +61,7 @@ export const CharacterCard = ({
     >
       <img
         className='character-card__image'
-        src={rickImage}
+        src={item.image}
         alt='image'
       />
       <div className='character-card__info'>
@@ -125,12 +119,12 @@ export const CharacterCard = ({
             {isEdit ? (
               <Input
                 size='small'
-                value={item.location}
+                value={item.location.name}
                 onChange={handleChangeLocation}
               />
             ) : (
               <span className='character-card__option-value'>
-                {item.location}
+                {item.location.name}
               </span>
             )}
           </div>
@@ -139,7 +133,7 @@ export const CharacterCard = ({
             {isEdit ? (
               <Select
                 size='small'
-                value={item.status}
+                value={status}
                 onChange={handleChangeStatus}
                 options={characterStatusOptions}
                 renderOption={(option) => (
@@ -154,7 +148,7 @@ export const CharacterCard = ({
                 <span className='character-card__option-value'>
                   {currentCharacterStatusOption.label}
                 </span>
-                <StatusIndicator status={item.status} />
+                <StatusIndicator status={status} />
               </div>
             )}
           </div>
