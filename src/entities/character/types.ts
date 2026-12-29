@@ -1,6 +1,6 @@
 import type { TIndicatorStatus } from '@components'
 
-export type TCharacterStatus = 'Alive' | 'Dead' | 'Unknown'
+export type TCharacterStatus = 'alive' | 'dead' | 'unknown'
 
 export type TCharacterSpecies =
   | `human`
