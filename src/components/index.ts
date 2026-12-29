@@ -1,3 +1,4 @@
+export * from './empty-state/EmptyState'
 export * from './footer/Footer'
 export * from './header/Header'
 export * from './input/Input'
